@@ -15,9 +15,15 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate self-check (RULES.txt): UTF-8 text of 1 to 180 characters,
+    # one sentence, not only white space.
+    text = ENTRY.strip()
+    assert 1 <= len(text) <= 180, f"entry length {len(text)} outside 1-180"
+    assert "\n" not in text, "entry must be a single line"
+    assert text.endswith("."), "entry must be one sentence ending in '.'"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+        f.write(text + "\n")
 
 
 if __name__ == "__main__":
